@@ -118,8 +118,8 @@
     <p class="subtitle">రైతుల రోజువారీ లెక్కల కోసం ఉచిత ఆఫ్లైన్ యాప్</p>
 
     <div class="btn-group">
-        <!-- ఇక్కడ మీ GitHub Release APK డైరెక్ట్ లింక్ ఇవ్వండి -->
-        <a href="https://github.com" class="btn btn-primary" target="_blank">
+        <!-- ఆటోమేటిక్‌గా లేటెస్ట్ రిలీజ్ పేజీకి/APK కి వెళ్లే లింక్ -->
+        <a id="apk-download-btn" href="https://github.com" class="btn btn-primary" target="_blank">
             📲 Direct Download APK (ఉచిత డౌన్‌లోడ్)
         </a>
         <a href="https://indusappstore.com" class="btn btn-secondary" target="_blank">
@@ -159,7 +159,7 @@
     </footer>
 </div>
 
-<!-- GitHub API Download Counter Script -->
+<!-- అసలైన GitHub API లింక్ & డైరెక్ట్ APK ఆటో-లింక్ స్క్రిప్ట్ -->
 <script>
     fetch('https://github.com')
         .then(response => {
@@ -170,16 +170,29 @@
         })
         .then(data => {
             let totalDownloads = 0;
+            let latestApkUrl = '';
+
             if (Array.isArray(data)) {
-                data.forEach(release => {
+                data.forEach((release, index) => {
                     if (release.assets && Array.isArray(release.assets)) {
                         release.assets.forEach(asset => {
                             totalDownloads += asset.download_count;
+                            // మొదటి రిలీజ్‌లోని .apk ఫైల్ డైరెక్ట్ డౌన్‌లోడ్ లింక్ తీసుకోవడం
+                            if (index === 0 && asset.name.endsWith('.apk') && !latestApkUrl) {
+                                latestApkUrl = asset.browser_download_url;
+                            }
                         });
                     }
                 });
             }
+
+            // కౌంటర్ అప్‌డేట్ చేయడం
             document.getElementById('download-count').innerText = totalDownloads;
+
+            // డౌన్‌లోడ్ బటన్‌కు నేరుగా APK డౌన్‌లోడ్ లింక్ సెట్ చేయడం
+            if (latestApkUrl) {
+                document.getElementById('apk-download-btn').href = latestApkUrl;
+            }
         })
         .catch(error => {
             console.error('Error fetching download count:', error);
