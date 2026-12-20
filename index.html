@@ -1,40 +1,191 @@
 <!DOCTYPE html>
 <html lang="te">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mana Rythu Calculator</title>
-<style>
-  body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;color:#0f172a}
-  .hdr{background:#172554;color:#fff;padding:30px 15px;text-align:center}
-  .wrap{max-width:650px;margin:20px auto;padding:0 12px}
-  .panel{background:#fff;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
-  .linkbtn{display:block;text-align:center;padding:14px;margin:10px 0;border-radius:8px;color:#fff;text-decoration:none;font-weight:bold}
-  .btn1{background:#d97706}.btn2{background:#15803d}.btn3{background:#1e3a8a}
-  .badge{background:#fef3c7;color:#92400e;padding:12px;border-radius:8px;text-align:center;font-weight:bold;margin-top:12px;font-size:15px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mana Rythu Calculator - రైతుల రోజువారీ లెక్కల యాప్</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f5;
+            color: #222;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        h1 {
+            color: #1b5e20;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 24px;
+        }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: block;
+            padding: 14px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+        .btn-primary {
+            background-color: #2e7d32;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+        }
+        .btn-secondary {
+            background-color: #e8f5e9;
+            color: #1b5e20;
+            border: 1px solid #a5d6a7;
+        }
+        .counter-box {
+            background-color: #fffde7;
+            border: 1px solid #fff59d;
+            color: #f57f17;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 28px;
+        }
+        .features-title {
+            text-align: left;
+            color: #1b5e20;
+            font-size: 20px;
+            margin-bottom: 14px;
+            border-bottom: 2px solid #e8f5e9;
+            padding-bottom: 6px;
+        }
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+        }
+        .feature-item {
+            background: #f9fbf9;
+            padding: 14px;
+            border-radius: 10px;
+            border-left: 4px solid #2e7d32;
+        }
+        .feature-item strong {
+            color: #1b5e20;
+            font-size: 16px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .feature-item span {
+            color: #444;
+            font-size: 14px;
+        }
+        footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
 </head>
 <body>
-<div class="hdr"><h1>🌾 Mana Rythu Calculator</h1><p>రైతుల రోజువారీ లెక్కల కోసం ఉచిత ఆఫ్‌లైన్ యాప్</p></div>
-<div class="wrap">
-  <div class="panel">
-    <a class="linkbtn btn1" id="apkLink" href="Mana-Rythu-Calculator-Release.apk" download>📲 Direct Download APK</a>
-    <a class="linkbtn btn2" href="https://indusappstore.com" target="_blank">Indus Appstore</a>
-    <a class="linkbtn btn3" href="https://uptodown.com" target="_blank">Uptodown Store</a>
-    <div class="badge">📊 మొత్తం Direct Downloads: <span id="dlNum">Loading...</span></div>
-  </div>
-  <div class="panel">
-    <h3>ముఖ్య విశేషాలు:</h3>
-    <p>⏱️ <strong>Time Calculator:</strong> పని సమయం, గంటల కూలి & PDF రిపోర్ట్.</p>
-    <p>💰 <strong>Interest Calculator:</strong> నెలకు ₹100 చొప్పున ఖచ్చితమైన వడ్డీ లెక్కలు.</p>
-    <p>🌾 <strong>Dhanyam Basthala:</strong> బస్తాలు, క్వింటాళ్లు & పంట విలువ లెక్కింపు.</p>
-    <p>📝 <strong>Offline Notes:</strong> ఇంటర్నెట్ లేకుండానే ఫోటోలతో కూడిన వ్యవసాయ నోట్స్.</p>
-  </div>
+
+<div class="container">
+    <h1>🌾 Mana Rythu Calculator</h1>
+    <p class="subtitle">రైతుల రోజువారీ లెక్కల కోసం ఉచిత ఆఫ్లైన్ యాప్</p>
+
+    <div class="btn-group">
+        <!-- ఇక్కడ మీ GitHub Release APK డైరెక్ట్ లింక్ ఇవ్వండి -->
+        <a href="https://github.com" class="btn btn-primary" target="_blank">
+            📲 Direct Download APK (ఉచిత డౌన్‌లోడ్)
+        </a>
+        <a href="https://indusappstore.com" class="btn btn-secondary" target="_blank">
+            🏪 Indus Appstore లో చూడండి
+        </a>
+        <a href="https://uptodown.com" class="btn btn-secondary" target="_blank">
+            ⬇️ Uptodown Store లో చూడండి
+        </a>
+    </div>
+
+    <div class="counter-box">
+        📊 మొత్తం Direct Downloads: <span id="download-count">Loading...</span>
+    </div>
+
+    <h3 class="features-title">ముఖ్య విశేషాలు:</h3>
+    <div class="feature-list">
+        <div class="feature-item">
+            <strong>⏱ Time Calculator</strong>
+            <span>పని సమయం, గంటల కూలి & PDF రిపోర్ట్.</span>
+        </div>
+        <div class="feature-item">
+            <strong>💰 Interest Calculator</strong>
+            <span>నెలకు ₹100 చొప్పున ఖచ్చితమైన వడ్డీ లెక్కలు.</span>
+        </div>
+        <div class="feature-item">
+            <strong>🌾 Dhanyam Basthala</strong>
+            <span>బస్తాలు, క్వింటాళ్లు & పంట విలువ లెక్కింపు.</span>
+        </div>
+        <div class="feature-item">
+            <strong>📝 Offline Notes</strong>
+            <span>ఇంటర్నెట్ లేకుండానే ఫోటోలతో కూడిన వ్యవసాయ నోట్స్.</span>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 Mana Rythu Calculator. రైతుల సేవలో...
+    </footer>
 </div>
+
+<!-- GitHub API Download Counter Script -->
 <script>
-const ep = 'https://' + 'api.counterapi.dev' + '/v1/manarythucalculator/apkdownloads';
-fetch(ep).then(r=>r.json()).then(d=>document.getElementById('dlNum').innerText=d.count||0).catch(()=>document.getElementById('dlNum').innerText='0');
-document.getElementById('apkLink').onclick=()=>fetch(ep+'/up').then(r=>r.json()).then(d=>{if(d.count)document.getElementById('dlNum').innerText=d.count}).catch(()=>{});
+    fetch('https://github.com')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            let totalDownloads = 0;
+            if (Array.isArray(data)) {
+                data.forEach(release => {
+                    if (release.assets && Array.isArray(release.assets)) {
+                        release.assets.forEach(asset => {
+                            totalDownloads += asset.download_count;
+                        });
+                    }
+                });
+            }
+            document.getElementById('download-count').innerText = totalDownloads;
+        })
+        .catch(error => {
+            console.error('Error fetching download count:', error);
+            document.getElementById('download-count').innerText = '0';
+        });
 </script>
+
 </body>
 </html>
