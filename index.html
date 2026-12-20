@@ -18,7 +18,7 @@
 <div class="hdr"><h1>🌾 Mana Rythu Calculator</h1><p>రైతుల రోజువారీ లెక్కల కోసం ఉచిత ఆఫ్‌లైన్ యాప్</p></div>
 <div class="wrap">
   <div class="panel">
-    <a class="linkbtn btn1" id="apkLink" href="Mana-Rythu-Calculator-Release.apk" download>📲 Direct Download APK (ఉచిత డౌన్‌లోడ్)</a>
+    <a class="linkbtn btn1" id="apkLink" href="Mana-Rythu-Calculator-Release.apk">📲 Direct Download APK (ఉచిత డౌన్‌లోడ్)</a>
     <a class="linkbtn btn2" href="https://indusappstore.com" target="_blank">🏪 Indus Appstore లో చూడండి</a>
     <a class="linkbtn btn3" href="https://uptodown.com" target="_blank">⬇️ Uptodown Store లో చూడండి</a>
     <div class="badge">📊 మొత్తం Direct Downloads: <span id="dlNum">Loading...</span></div>
@@ -32,10 +32,11 @@
   </div>
 </div>
 <script>
-const base = 'https://' + 'https://mileshilliard.com' + '/api/v1';
-const key = 'mana_rythu_calculator_apk_downloads_v1';
+const ns = 'pkanna04-spec-manarythu';
+const key = 'apkdownloads';
+const base = 'https://' + 'abacus.jasoncameron.dev';
 
-fetch(base + '/get/' + key)
+fetch(base + '/get/' + ns + '/' + key)
   .then(r => r.json())
   .then(d => {
     document.getElementById('dlNum').innerText = d.value !== undefined ? d.value : 0;
@@ -44,15 +45,20 @@ fetch(base + '/get/' + key)
     document.getElementById('dlNum').innerText = '0';
   });
 
-document.getElementById('apkLink').addEventListener('click', function() {
-  fetch(base + '/hit/' + key, { keepalive: true })
+document.getElementById('apkLink').addEventListener('click', function(e) {
+  e.preventDefault();
+  const fileUrl = this.getAttribute('href');
+  fetch(base + '/hit/' + ns + '/' + key)
     .then(r => r.json())
     .then(d => {
       if (d.value !== undefined) {
         document.getElementById('dlNum').innerText = d.value;
       }
+      window.location.href = fileUrl;
     })
-    .catch(() => {});
+    .catch(() => {
+      window.location.href = fileUrl;
+    });
 });
 </script>
 </body>
